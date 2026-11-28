@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Nov 23, 2026 at 04:11 PM
+-- Generation Time: Nov 28, 2026 at 03:49 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -18,7 +18,7 @@ SET time_zone = "+00:00";
 /*!40101 SET NAMES utf8mb4 */;
 
 --
--- Database: `hotel_bellavista-db`
+-- Database: `hotel_bellavista_new`
 --
 
 -- --------------------------------------------------------
@@ -39,6 +39,14 @@ CREATE TABLE `bookings` (
   `created_at` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+--
+-- Dumping data for table `bookings`
+--
+
+INSERT INTO `bookings` (`id`, `user_id`, `room_id`, `check_in`, `check_out`, `guests`, `total_price`, `status`, `created_at`) VALUES
+(1, 2, 5, '2222-02-22', '2222-02-28', 4, 900.00, 'pending', '2026-11-28 13:57:09'),
+(2, 2, 2, '2222-02-22', '2222-02-28', 2, 840.00, 'confirmed', '2026-11-28 14:24:05');
+
 -- --------------------------------------------------------
 
 --
@@ -53,6 +61,13 @@ CREATE TABLE `contact_messages` (
   `message` text NOT NULL,
   `created_at` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `contact_messages`
+--
+
+INSERT INTO `contact_messages` (`id`, `name`, `email`, `subject`, `message`, `created_at`) VALUES
+(1, 'Valëza Maqedonci', 'lumvaleza@gmail.com', 'room 43', 'the water is cold', '2026-11-28 13:36:20');
 
 -- --------------------------------------------------------
 
@@ -91,10 +106,10 @@ CREATE TABLE `rooms` (
 --
 
 INSERT INTO `rooms` (`id`, `room_type_id`, `room_number`, `name`, `description`, `price`, `capacity`, `image`, `status`) VALUES
-(1, 1, '101', 'Standard Double Room', 'Comfortable double room.', 85.00, 2, NULL, 'available'),
-(2, 2, '201', 'Deluxe Sea View', 'Elegant room with sea view.', 140.00, 2, NULL, 'available'),
-(3, 3, '301', 'Luxury Suite', 'Spacious luxury suite.', 220.00, 3, NULL, 'available'),
-(4, 4, '401', 'Family Room', 'Room suitable for families.', 180.00, 4, NULL, 'available');
+(1, 1, '101', 'Standard Room', 'Comfortable standard room.', 85.00, 2, 'room1.PNG', 'available'),
+(2, 2, '201', 'Deluxe Room', 'Elegant deluxe room.', 140.00, 2, 'room2.PNG', 'available'),
+(3, 3, '301', 'Luxury Suite', 'Premium luxury suite.', 220.00, 3, 'room3.PNG', 'available'),
+(5, 4, 'ROOM 4', 'Family Room', 'A spacious and elegant room designed for families, offering comfort and a relaxing atmosphere.', 150.00, 4, 'family-room.jpg', 'available');
 
 -- --------------------------------------------------------
 
@@ -114,9 +129,9 @@ CREATE TABLE `room_types` (
 
 INSERT INTO `room_types` (`id`, `name`, `description`) VALUES
 (1, 'Standard Room', 'Comfortable room for a relaxing stay.'),
-(2, 'Deluxe Room', 'Elegant room with beautiful sea views.'),
-(3, 'Suite', 'Luxury accommodation with extra space.'),
-(4, 'Family Room', 'Spacious room designed for families.');
+(2, 'Deluxe Room', 'Spacious room with premium facilities.'),
+(3, 'Suite', 'Luxury suite with elegant interior.'),
+(4, 'Family Room', 'Large room suitable for families.');
 
 -- --------------------------------------------------------
 
@@ -136,10 +151,10 @@ CREATE TABLE `services` (
 --
 
 INSERT INTO `services` (`id`, `name`, `description`, `image`) VALUES
-(1, 'Swimming Pool', 'Outdoor swimming pool.', NULL),
-(2, 'Spa & Wellness', 'Relaxing wellness services.', NULL),
-(3, 'Restaurant', 'Local and international cuisine.', NULL),
-(4, 'Free Wi-Fi', 'Free internet access.', NULL),
+(1, 'Swimming Pool', 'Enjoy our outdoor swimming pool.', NULL),
+(2, 'Spa & Wellness', 'Relax with our wellness services.', NULL),
+(3, 'Restaurant', 'Enjoy delicious meals at our restaurant.', NULL),
+(4, 'Free Wi-Fi', 'Complimentary internet access.', NULL),
 (5, 'Room Service', 'Convenient in-room service.', NULL);
 
 -- --------------------------------------------------------
@@ -152,10 +167,19 @@ CREATE TABLE `users` (
   `id` int(11) NOT NULL,
   `name` varchar(100) NOT NULL,
   `email` varchar(150) NOT NULL,
+  `phone` varchar(30) DEFAULT NULL,
   `password` varchar(255) NOT NULL,
-  `role` enum('user','admin') NOT NULL DEFAULT 'user',
+  `role` enum('user','admin') DEFAULT 'user',
   `created_at` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `users`
+--
+
+INSERT INTO `users` (`id`, `name`, `email`, `phone`, `password`, `role`, `created_at`) VALUES
+(1, 'admin', 'admin@gmail.com', '+38349221235', '$2y$10$lAQDwgsuF263jPAx5rNBGuubwgYLSUTEOts8A9ox7dmDfMsabsuQa', 'admin', '2026-11-28 13:11:53'),
+(2, 'Valëza Maqedonci', 'lumvaleza@gmail.com', '+38349221235', '$2y$10$jNzAKkB0IyKhbMKS6NAbK.Qp2beE75lUrMmxB788E.9HTh6pVOGee', 'user', '2026-11-28 13:13:24');
 
 --
 -- Indexes for dumped tables
@@ -217,13 +241,13 @@ ALTER TABLE `users`
 -- AUTO_INCREMENT for table `bookings`
 --
 ALTER TABLE `bookings`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- AUTO_INCREMENT for table `contact_messages`
 --
 ALTER TABLE `contact_messages`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT for table `reviews`
@@ -235,7 +259,7 @@ ALTER TABLE `reviews`
 -- AUTO_INCREMENT for table `rooms`
 --
 ALTER TABLE `rooms`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
 -- AUTO_INCREMENT for table `room_types`
@@ -253,7 +277,7 @@ ALTER TABLE `services`
 -- AUTO_INCREMENT for table `users`
 --
 ALTER TABLE `users`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- Constraints for dumped tables
