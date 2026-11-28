@@ -21,6 +21,7 @@
             <a href="<?= BASE_URL ?>gallery.php">Gallery</a>
         </div>
 
+        
         <div class="footer-column">
             <h3>Information</h3>
             <a href="<?= BASE_URL ?>services.php">Services</a>

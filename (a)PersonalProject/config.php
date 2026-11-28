@@ -6,6 +6,7 @@ $dbname = 'hotel_bellavista_new';
 $username = 'root';
 $password = '';
 
+
 try {
 
     $pdo = new PDO(

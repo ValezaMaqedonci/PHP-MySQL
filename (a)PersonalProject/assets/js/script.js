@@ -1,6 +1,7 @@
 
 document.addEventListener('DOMContentLoaded', function () {
 
+    
     const checkIn = document.getElementById('check_in');
     const checkOut = document.getElementById('check_out');
 

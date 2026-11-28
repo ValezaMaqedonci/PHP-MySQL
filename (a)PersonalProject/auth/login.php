@@ -1,7 +1,8 @@
 
 <?php
 
-require_once __DIR__ . '/../config/database.php';
+require_once __DIR__ . '/../config.php';
+require_once __DIR__ . '/../app.php';
 require_once __DIR__ . '/../includes/functions.php';
 
 if (isLoggedIn()) {
@@ -61,8 +62,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     <title>Login | Hotel Bellavista</title>
 
-    <link rel="stylesheet"
-    href="<?= BASE_URL ?>assets/css/style.css">
+<link rel="stylesheet"
+href="<?= BASE_URL ?>assets/css/style.css?v=999">
 
 </head>
 

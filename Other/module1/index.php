@@ -1,6 +1,6 @@
 <?php
 
-echo "Hello I am from Digital School"
+echo "Hello I am a student in Digital School"
 
 
 ?>

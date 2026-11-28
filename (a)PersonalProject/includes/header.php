@@ -1,7 +1,6 @@
 
 <?php
-require_once __DIR__ . '/../config.php';
-require_once __DIR__ . '/../includes/functions.php';
+require_once __DIR__ . '/../app.php';
 
 $currentPage = basename($_SERVER['PHP_SELF']);
 ?>
@@ -20,7 +19,7 @@ $currentPage = basename($_SERVER['PHP_SELF']);
 
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="<?= BASE_URL ?>assets/css/style.css">
+    <link rel="stylesheet" href="<?= BASE_URL ?>assets/css/style.css?v=11">
 </head>
 <body>
 
@@ -49,10 +48,6 @@ $currentPage = basename($_SERVER['PHP_SELF']);
 
         <?php if (isLoggedIn()): ?>
 
-            <span class="welcome-user">
-                Hello, <?= e($_SESSION['user_name']) ?>
-            </span>
-
             <?php if (isAdmin()): ?>
                 <a href="<?= BASE_URL ?>admin/index.php" class="login-btn">
                     Dashboard
@@ -78,5 +73,3 @@ $currentPage = basename($_SERVER['PHP_SELF']);
     </div>
 
 </header>
-</body>
-</html>

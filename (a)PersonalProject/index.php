@@ -1,3 +1,17 @@
+<?php
+require_once __DIR__ . '/config.php';
+require_once __DIR__ . '/app.php';
+require_once __DIR__ . '/includes/functions.php';
+
+if (!function_exists('isLoggedIn')) {
+    die('isLoggedIn function is missing');
+}
+
+if (!isLoggedIn()) {
+    header('Location: ' . BASE_URL . 'auth/login.php');
+    exit;
+}
+?>
 
 <?php
 
@@ -196,7 +210,7 @@ $roomImages = [
 
         <div class="room-image">
             <img
-                src="img/<?= $roomImages[$index % 3] ?>"
+                src="<?= BASE_URL ?>img/<?= $roomImages[$index % 3] ?>"
                 alt="<?= e($room['name']) ?>">
         </div>
 

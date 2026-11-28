@@ -16,8 +16,15 @@ function isLoggedIn() {
 }
 
 function isAdmin() {
-    return isset($_SESSION['user_role'])
+    return isLoggedIn()
+        && isset($_SESSION['user_role'])
         && $_SESSION['user_role'] === 'admin';
+}
+
+function isCustomer() {
+    return isLoggedIn()
+        && isset($_SESSION['user_role'])
+        && $_SESSION['user_role'] === 'customer';
 }
 
 function redirect($url) {
@@ -36,7 +43,16 @@ function requireAdmin() {
 
     if (!isAdmin()) {
         http_response_code(403);
-        exit('Access denied.');
+        exit('Access denied. Admin privileges required.');
+    }
+}
+
+function requireCustomer() {
+    requireLogin();
+
+    if (!isCustomer()) {
+        http_response_code(403);
+        exit('Access denied. Customer account required.');
     }
 }
 

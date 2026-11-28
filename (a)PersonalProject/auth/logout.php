@@ -1,8 +1,7 @@
 
 <?php
 
-require_once __DIR__ . '/../config/app.php';
-
+require_once __DIR__ . '/../app.php';
 $_SESSION = [];
 
 if (ini_get('session.use_cookies')) {

@@ -1,7 +1,8 @@
 
 <?php
 
-require_once __DIR__ . '/../config/database.php';
+require_once __DIR__ . '/../config.php';
+require_once __DIR__ . '/../app.php';
 require_once __DIR__ . '/../includes/functions.php';
 
 if (isLoggedIn()) {
@@ -58,20 +59,27 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     PASSWORD_DEFAULT
                 );
 
-                $stmt = $pdo->prepare(
-                    "INSERT INTO users
-                    (full_name, email, password, phone)
-                    VALUES (?, ?, ?, ?)"
-                );
+$stmt = $pdo->prepare(
+    "INSERT INTO users (name, email, phone, password)
+    VALUES (?, ?, ?, ?)"
+);
 
-                $stmt->execute([
-                    $fullName,
-                    $email,
-                    $hashedPassword,
-                    $phone
-                ]);
+$stmt->execute([
+    $fullName,
+    $email,
+    $phone,
+    $hashedPassword
+]);
 
-                $success = 'Account created successfully! You can now log in.';
+                $success = $newUserId = $pdo->lastInsertId();
+
+session_regenerate_id(true);
+
+$_SESSION['user_id'] = $newUserId;
+$_SESSION['user_name'] = $fullName;
+$_SESSION['user_role'] = 'user';
+
+redirect('index.php');
             }
         }
     }
@@ -86,8 +94,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     <title>Create Account | Hotel Bellavista</title>
 
-    <link rel="stylesheet"
-    href="<?= BASE_URL ?>assets/css/style.css">
+<link rel="stylesheet" href="<?= BASE_URL ?>assets/css/style.css?v=999">
 </head>
 
 <body>
