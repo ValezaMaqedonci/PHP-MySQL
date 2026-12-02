@@ -13,11 +13,12 @@ $guests = max(1, (int)($_GET['guests'] ?? 1));
 $errors = [];
 $rooms = [];
 
+// High-quality room images
 $roomImages = [
-    'ROOM 1' => 'https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1600&q=90',
-    'ROOM 2' => 'https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=1600&q=90',
-    'ROOM 3' => 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1600&q=90',
-    'ROOM 4' => 'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1600&q=90',
+    'room1' => 'https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1600&q=90',
+    'room2' => 'https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=1600&q=90',
+    'room3' => 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1600&q=90',
+    'room4' => 'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1600&q=90',
 ];
 
 $searching = $checkIn !== '' || $checkOut !== '';
@@ -53,6 +54,7 @@ if (!$errors) {
 
         $stmt = $pdo->prepare($sql);
         $stmt->execute([$guests, $checkOut, $checkIn]);
+
     } else {
         $stmt = $pdo->query("
             SELECT rooms.*, room_types.name AS category
@@ -123,6 +125,7 @@ include __DIR__ . '/../includes/header.php';
             </div>
 
             <button type="submit">Search Rooms</button>
+
         </form>
 
         <div class="rooms-heading">
@@ -147,8 +150,21 @@ include __DIR__ . '/../includes/header.php';
             <?php foreach ($rooms as $room): ?>
 
                 <?php
-                    $roomNumber = strtoupper(trim($room['room_number']));
-                    $roomImage = $roomImages[$roomNumber] ?? BASE_URL . 'img/' . $room['image'];
+                    // Match image using the database filename
+                    $imageKey = strtolower(
+                        pathinfo($room['image'] ?? '', PATHINFO_FILENAME)
+                    );
+
+                    $imageKey = str_replace(' ', '', $imageKey);
+
+                    // Also support room numbers such as ROOM 1
+                    $roomNumber = strtolower(
+                        str_replace(' ', '', trim($room['room_number'] ?? ''))
+                    );
+
+                    $roomImage = $roomImages[$imageKey]
+                        ?? $roomImages[$roomNumber]
+                        ?? $roomImages['room' . (((int)$room['id'] - 1) % 4 + 1)];
                 ?>
 
                 <article class="room-card">
@@ -159,7 +175,9 @@ include __DIR__ . '/../includes/header.php';
                         <img
                             src="<?= e($roomImage) ?>"
                             alt="<?= e($room['name']) ?>"
+                            loading="lazy"
                         >
+
                     </a>
 
                     <div class="room-card-content">
@@ -173,12 +191,16 @@ include __DIR__ . '/../includes/header.php';
                         <p><?= e($room['description']) ?></p>
 
                         <div class="room-card-info">
-                            <span><?= (int)$room['capacity'] ?> Guests</span>
+
+                            <span>
+                                <?= (int)$room['capacity'] ?> Guests
+                            </span>
 
                             <strong>
                                 €<?= number_format((float)$room['price'], 2) ?>
                                 <small>/ night</small>
                             </strong>
+
                         </div>
 
                         <a class="room-details-btn"

@@ -198,9 +198,9 @@ $services = $serviceStmt->fetchAll();
 
 <?php
 $roomImages = [
-    'room1.PNG',
-    'room2.PNG',
-    'room3.PNG'
+    'https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=900',
+    'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=900',
+    'https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=900'
 ];
 ?>
 
@@ -210,7 +210,7 @@ $roomImages = [
 
         <div class="room-image">
             <img
-                src="<?= BASE_URL ?>img/<?= $roomImages[$index % 3] ?>"
+                src="<?= $roomImages[$index % count($roomImages)] ?>"
                 alt="<?= e($room['name']) ?>">
         </div>
 

@@ -4,6 +4,7 @@ require_once __DIR__ . '/../app.php';
 
 $currentPage = basename($_SERVER['PHP_SELF']);
 ?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -19,43 +20,78 @@ $currentPage = basename($_SERVER['PHP_SELF']);
 
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="<?= BASE_URL ?>assets/css/style.css?v=11">
+    <link rel="stylesheet" href="<?= BASE_URL ?>assets/css/style.css?v=12">
 </head>
+
 <body>
 
 <header class="site-header">
 
-    <a href="<?= BASE_URL ?>index.php" class="brand">
+    <a href="<?= isLoggedIn() && isAdmin() ? BASE_URL . 'admin/index.php' : BASE_URL . 'index.php' ?>" class="brand">
         <span class="brand-name">hotel bellavista</span>
         <span class="brand-location">— SPAIN —</span>
     </a>
 
     <nav class="main-nav">
-        <a href="<?= BASE_URL ?>about.php"
-           class="<?= $currentPage === 'about.php' ? 'active' : '' ?>">About</a>
 
-        <a href="<?= BASE_URL ?>services.php"
-           class="<?= $currentPage === 'services.php' ? 'active' : '' ?>">Services</a>
+        <?php if (isLoggedIn() && isAdmin()): ?>
 
-        <a href="<?= BASE_URL ?>gallery.php"
-           class="<?= $currentPage === 'gallery.php' ? 'active' : '' ?>">Gallery</a>
+            <a href="<?= BASE_URL ?>admin/index.php"
+               class="<?= $currentPage === 'index.php' && strpos($_SERVER['PHP_SELF'], '/admin/') !== false ? 'active' : '' ?>">
+                Dashboard
+            </a>
 
-        <a href="<?= BASE_URL ?>contact.php"
-           class="<?= $currentPage === 'contact.php' ? 'active' : '' ?>">Contact</a>
+            <a href="<?= BASE_URL ?>admin/rooms.php"
+               class="<?= $currentPage === 'rooms.php' ? 'active' : '' ?>">
+                Rooms
+            </a>
+
+            <a href="<?= BASE_URL ?>admin/bookings.php"
+               class="<?= $currentPage === 'bookings.php' ? 'active' : '' ?>">
+                Bookings
+            </a>
+
+            <a href="<?= BASE_URL ?>admin/users.php"
+               class="<?= $currentPage === 'users.php' ? 'active' : '' ?>">
+                Users
+            </a>
+
+        <?php else: ?>
+
+            <a href="<?= BASE_URL ?>about.php"
+               class="<?= $currentPage === 'about.php' ? 'active' : '' ?>">
+                About
+            </a>
+
+            <a href="<?= BASE_URL ?>services.php"
+               class="<?= $currentPage === 'services.php' ? 'active' : '' ?>">
+                Services
+            </a>
+
+            <a href="<?= BASE_URL ?>gallery.php"
+               class="<?= $currentPage === 'gallery.php' ? 'active' : '' ?>">
+                Gallery
+            </a>
+
+            <a href="<?= BASE_URL ?>contact.php"
+               class="<?= $currentPage === 'contact.php' ? 'active' : '' ?>">
+                Contact
+            </a>
+
+        <?php endif; ?>
+
     </nav>
 
     <div class="header-actions">
 
         <?php if (isLoggedIn()): ?>
 
-            <?php if (isAdmin()): ?>
-                <a href="<?= BASE_URL ?>admin/index.php" class="login-btn">
-                    Dashboard
-                </a>
-            <?php else: ?>
+            <?php if (!isAdmin()): ?>
+
                 <a href="<?= BASE_URL ?>bookings/my-bookings.php" class="login-btn">
                     My Bookings
                 </a>
+
             <?php endif; ?>
 
             <a href="<?= BASE_URL ?>auth/logout.php" class="logout-link">
@@ -73,3 +109,5 @@ $currentPage = basename($_SERVER['PHP_SELF']);
     </div>
 
 </header>
+</body>
+</html>
