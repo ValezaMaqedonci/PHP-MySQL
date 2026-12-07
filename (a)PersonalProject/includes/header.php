@@ -1,8 +1,10 @@
-
 <?php
 require_once __DIR__ . '/../app.php';
 
 $currentPage = basename($_SERVER['PHP_SELF']);
+$adminScriptPath = str_replace('\\', '/', (string)($_SERVER['SCRIPT_NAME'] ?? $_SERVER['PHP_SELF'] ?? ''));
+$isAdminPage = (isset($_SESSION['user_role']) && $_SESSION['user_role'] === 'admin')
+    || stripos($adminScriptPath, '/admin/') !== false;
 ?>
 
 <!DOCTYPE html>
@@ -20,10 +22,10 @@ $currentPage = basename($_SERVER['PHP_SELF']);
 
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="<?= BASE_URL ?>assets/css/style.css?v=12">
+    <link rel="stylesheet" href="<?= BASE_URL ?>assets/css/style.css?v=13">
 </head>
 
-<body>
+<body class="<?= $isAdminPage ? 'admin' : '' ?>">
 
 <header class="site-header">
 
@@ -109,5 +111,5 @@ $currentPage = basename($_SERVER['PHP_SELF']);
     </div>
 
 </header>
-</body>
-</html>
+
+<main class="site-content">

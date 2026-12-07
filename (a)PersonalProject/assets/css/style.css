@@ -519,6 +519,26 @@ a {
     font-size: 11px;
 }
 
+/* Admin footer */
+body.admin .footer-content,
+body.admin .footer-bottom p:last-child {
+    display: none;
+}
+
+body.admin .site-footer {
+    padding: 20px 7%;
+}
+
+body.admin .footer-bottom {
+    justify-content: flex-start;
+    border-top: 0;
+    padding-top: 0;
+}
+
+.admin-site-footer {
+    padding: 20px 7%;
+}
+
 /* Responsive */
 @media (max-width: 950px) {
     .site-header {
@@ -1093,7 +1113,6 @@ body:has(.auth-container) {
     background: #edf7ee;
     color: #28633b;
     margin-bottom: 15px;
-    font-size: 13px;
 }
 
 @media (max-width: 850px) {

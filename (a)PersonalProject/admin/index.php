@@ -1,10 +1,11 @@
-
 <?php
 require_once __DIR__ . '/../config.php';
 require_once __DIR__ . '/../app.php';
 require_once __DIR__ . '/../includes/functions.php';
 
 requireAdmin();
+
+die('ADMIN INDEX FILE IS UPDATED');
 
 $pageTitle = 'Admin Dashboard | Hotel Bellavista';
 
@@ -240,14 +241,11 @@ include __DIR__ . '/../includes/header.php';
 
     </section>
 
-    <section class="admin-footer">
-        <p>
-            Hotel Bellavista Administration
-            <span>·</span>
-            <?= date('Y') ?>
-        </p>
-    </section>
-
 </main>
 
-<?php include __DIR__ . '/../includes/footer.php'; ?>
+<p style="text-align:center; padding:20px;">
+    © <?= date('Y') ?> Hotel Bellavista. All rights reserved.
+</p>
+
+</body>
+</html>
