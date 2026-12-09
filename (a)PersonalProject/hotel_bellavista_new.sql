@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Nov 28, 2026 at 03:49 PM
+-- Generation Time: Dec 09, 2026 at 03:23 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -44,8 +44,7 @@ CREATE TABLE `bookings` (
 --
 
 INSERT INTO `bookings` (`id`, `user_id`, `room_id`, `check_in`, `check_out`, `guests`, `total_price`, `status`, `created_at`) VALUES
-(1, 2, 5, '2222-02-22', '2222-02-28', 4, 900.00, 'pending', '2026-11-28 13:57:09'),
-(2, 2, 2, '2222-02-22', '2222-02-28', 2, 840.00, 'confirmed', '2026-11-28 14:24:05');
+(1, 1, 1, '2221-02-22', '2222-02-22', 1, 31025.00, 'cancelled', '2026-12-02 14:44:35');
 
 -- --------------------------------------------------------
 
@@ -61,13 +60,6 @@ CREATE TABLE `contact_messages` (
   `message` text NOT NULL,
   `created_at` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
---
--- Dumping data for table `contact_messages`
---
-
-INSERT INTO `contact_messages` (`id`, `name`, `email`, `subject`, `message`, `created_at`) VALUES
-(1, 'Valëza Maqedonci', 'lumvaleza@gmail.com', 'room 43', 'the water is cold', '2026-11-28 13:36:20');
 
 -- --------------------------------------------------------
 
@@ -106,10 +98,10 @@ CREATE TABLE `rooms` (
 --
 
 INSERT INTO `rooms` (`id`, `room_type_id`, `room_number`, `name`, `description`, `price`, `capacity`, `image`, `status`) VALUES
-(1, 1, '101', 'Standard Room', 'Comfortable standard room.', 85.00, 2, 'room1.PNG', 'available'),
-(2, 2, '201', 'Deluxe Room', 'Elegant deluxe room.', 140.00, 2, 'room2.PNG', 'available'),
-(3, 3, '301', 'Luxury Suite', 'Premium luxury suite.', 220.00, 3, 'room3.PNG', 'available'),
-(5, 4, 'ROOM 4', 'Family Room', 'A spacious and elegant room designed for families, offering comfort and a relaxing atmosphere.', 150.00, 4, 'family-room.jpg', 'available');
+(1, 1, '101', 'Standard Room', 'Comfortable standard room.', 85.00, 2, 'standard.jpg', 'available'),
+(2, 2, '201', 'Deluxe Room', 'Elegant deluxe room.', 140.00, 2, 'deluxe.jpg', 'available'),
+(3, 3, '301', 'Luxury Suite', 'Premium luxury suite.', 220.00, 3, 'suite.jpg', 'available'),
+(4, 4, '401', 'Family Room', 'Spacious family room.', 180.00, 4, 'family.jpg', 'available');
 
 -- --------------------------------------------------------
 
@@ -178,8 +170,8 @@ CREATE TABLE `users` (
 --
 
 INSERT INTO `users` (`id`, `name`, `email`, `phone`, `password`, `role`, `created_at`) VALUES
-(1, 'admin', 'admin@gmail.com', '+38349221235', '$2y$10$lAQDwgsuF263jPAx5rNBGuubwgYLSUTEOts8A9ox7dmDfMsabsuQa', 'admin', '2026-11-28 13:11:53'),
-(2, 'Valëza Maqedonci', 'lumvaleza@gmail.com', '+38349221235', '$2y$10$jNzAKkB0IyKhbMKS6NAbK.Qp2beE75lUrMmxB788E.9HTh6pVOGee', 'user', '2026-11-28 13:13:24');
+(1, 'admin', 'admin@gmail.com', '+383 49 221 235', '$2y$10$u8RZcCkndxi5fCPeQ2QLXeXtBRxQWAE2LwO11tKyeQiGcyPUf36he', 'admin', '2026-12-02 14:38:20'),
+(2, 'Valeza Maqedonci', 'valezamaqedonci@gmail.com', '+383 49 221 235', '$2y$10$DhIMbyIu8yxbzNC0vUTHSutypwpH1iQfGSgnzEZ26lXJWDn0/w0dS', 'user', '2026-12-02 14:46:57');
 
 --
 -- Indexes for dumped tables
@@ -241,13 +233,13 @@ ALTER TABLE `users`
 -- AUTO_INCREMENT for table `bookings`
 --
 ALTER TABLE `bookings`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT for table `contact_messages`
 --
 ALTER TABLE `contact_messages`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `reviews`
@@ -259,7 +251,7 @@ ALTER TABLE `reviews`
 -- AUTO_INCREMENT for table `rooms`
 --
 ALTER TABLE `rooms`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- AUTO_INCREMENT for table `room_types`
